@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Remove Employee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <div class="container mt-5">
+      <h1 class="text-center mb-4">Remove Employee</h1>
+
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="emp_id" class="form-label">Employee ID</label>
+              <input type="number" class="form-control" id="emp_id" name="emp_id" required>
+            </div>
+
+            <div class="alert alert-warning" role="alert">
+              <strong>Warning:</strong> This action will permanently delete the employee record. Please make sure you have selected the correct employee.
+            </div>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-danger" type="submit">Remove Employee</button>
+              <input class="btn btn-secondary" type="reset" value="Reset">
+              <a class="btn btn-secondary" href="/" role="button">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <hr class="my-5">
+
+      <h3 class="text-center mb-4">Employees List</h3>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">First Name</th>
+              <th scope="col">Last Name</th>
+              <th scope="col">Department</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for employee in employees %}
+            <tr>
+              <th scope="row">{{ employee.id }}</th>
+              <td>{{ employee.first_name }}</td>
+              <td>{{ employee.last_name }}</td>
+              <td>{{ employee.dept.name }}</td>
+              <td>
+                <a class="btn btn-danger btn-sm" href="#" role="button">Delete</a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" class="text-center">No employees found</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
